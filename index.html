@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DailyPulse – Anime &amp; Entertainment Daily Updates</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0e0718;--s1:#1a1030;--s2:#25173f;--line:#3a2760;--ink:#f1e9ff;--mut:#a594c9;--acc:#9d5cff;--hot:#ff5fa8;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#3b1d6e55,transparent),var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+button:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button.p{background:var(--acc);border-color:var(--acc);color:#12062a;font-weight:600}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+label{display:block;font-size:.85rem;color:var(--mut);margin:0 0 3px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0e0718ee;backdrop-filter:blur(8px);z-index:5}
+.logo{font:700 1.15rem Unbounded,sans-serif;letter-spacing:-.02em;margin-right:auto}
+.logo b{color:var(--hot);font-weight:700}
+.bell{position:relative}.badge{position:absolute;top:-6px;right:-6px;background:var(--hot);color:#1a0615;border-radius:99px;font-size:.7rem;font-weight:700;min-width:18px;padding:0 5px}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 18px 70px}
+.hero{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.pulse{width:16px;height:16px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 0 #ff5fa8aa;animation:pl 2s infinite;flex:none}
+@keyframes pl{70%{box-shadow:0 0 0 16px #ff5fa800}100%{box-shadow:0 0 0 0 #ff5fa800}}
+h1{font:700 clamp(1.8rem,6vw,3rem)/1.05 Unbounded,sans-serif;margin:0;letter-spacing:-.03em}
+.sub{color:var(--mut);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border-radius:99px;padding:5px 13px;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#12062a;font-weight:600}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;border-left:4px solid var(--c,var(--acc))}
+.card h3{margin:2px 0 4px;font-size:1.1rem}.card p{margin:0;color:#d6c8f0;overflow-wrap:anywhere}
+.meta{display:flex;gap:10px;font-size:.82rem;color:var(--mut)}.meta .t{color:var(--c)}
+.empty{color:var(--mut);padding:18px 2px}
+.cal{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:78px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.ch strong{font-family:Unbounded,sans-serif;font-size:.95rem}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cg>span{font-size:.75rem;color:var(--mut)}
+.day{position:relative;padding:7px 0;border-radius:8px;border-color:transparent;background:transparent;font-size:.9rem}
+.day i{position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--hot)}
+.day.td{border-color:var(--acc)}.day.sel{background:var(--acc);color:#12062a;font-weight:700}.day.sel i{background:#12062a}
+.all{width:100%;margin-top:10px}
+.panel{position:fixed;right:12px;top:calc(62px + env(safe-area-inset-top,0px));width:min(360px,calc(100vw - 24px));background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px;z-index:9;max-height:70vh;overflow:auto;box-shadow:0 12px 40px #000a}
+.panel h2{font-size:1rem;margin:0 0 8px}.n{padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}.n small{color:var(--mut);display:block}
+.sub2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--acc);color:#12062a;padding:10px 16px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stat b{display:block;font:700 1.8rem Unbounded,sans-serif}.stat span{color:var(--mut);font-size:.85rem}
+.bars div{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.9rem}.bars em{height:10px;border-radius:5px;background:var(--c);display:block}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
+.form .w{grid-column:1/-1}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.hint{color:var(--mut);font-size:.85rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.cal{position:static;order:-1}.form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="logo">Daily<b>Pulse</b></div>
+<button id="nHome" class="p">Updates</button>
+<button id="nAdmin">Admin</button>
+<button id="bell" class="bell" aria-label="Notifications">Alerts<span class="badge" id="badge" hidden>0</span></button>
+</header>
+<div class="panel" id="panel" hidden>
+<h2>Notifications</h2>
+<div class="hint">Get alerted when new updates are published in these categories.</div>
+<div class="sub2" id="subs"></div>
+<button id="perm">Turn on browser alerts</button>
+<div id="nlist"></div>
+</div>
+
+<main class="wrap">
+<section id="home">
+<div class="hero"><span class="pulse"></span><div><h1 id="hd">Today</h1><p class="sub" id="hs"></p></div></div>
+<div class="grid">
+<div><div class="chips" id="chips"></div><div id="feed"></div></div>
+<aside class="cal" aria-label="Calendar">
+<div class="ch"><button id="pm" aria-label="Previous month">&lt;</button><strong id="mt"></strong><button id="nm" aria-label="Next month">&gt;</button></div>
+<div class="cg" id="cg"></div>
+<button class="all" id="all">Show all days</button>
+</aside>
+</div>
+</section>
+<section id="admin" hidden></section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+var CATS=["Anime","Manga","Games","Movies & TV","Music"],COL={"Anime":"#b57bff","Manga":"#ff5fa8","Games":"#5fd0ff","Movies & TV":"#ffb35f","Music":"#6ff0b8"};
+var S={u:[],cat:"All",sel:null,month:new Date(),mode:"local",token:null,notifs:[],subs:CATS.slice(),known:null};
+var $=function(i){return document.getElementById(i)};
+function pad(n){return String(n).padStart(2,"0")}
+function dk(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function off(n){var d=new Date();d.setDate(d.getDate()+n);return dk(d)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function nice(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}
+S.sel=dk(new Date());
+
+/* ---------- data layer: uses /api when the backend exists, otherwise browser storage (demo) ---------- */
+function api(path,opt){opt=opt||{};opt.headers={"Content-Type":"application/json"};if(S.token)opt.headers.Authorization="Bearer "+S.token;
+  return fetch("/api"+path,opt).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function lsGet(){try{var v=JSON.parse(localStorage.getItem("dp-updates"));if(v)return v}catch(e){}
+  var v=[{id:1,title:"Season premiere countdown: Starlit Academy",category:"Anime",date:off(0),body:"Episode 1 streams tonight. Expect a double-length opening episode."},
+  {id:2,title:"Chapter 112 of Iron Lantern is out",category:"Manga",date:off(0),body:"The tournament arc reaches its first big reveal."},
+  {id:3,title:"Neon Drift 2 gets a release date",category:"Games",date:off(1),body:"Pre-orders open this week with an early-access weekend."},
+  {id:4,title:"Soundtrack drop: Moonrise Sessions",category:"Music",date:off(2),body:"Full album arrives on all major streaming services."},
+  {id:5,title:"Live-action trailer premieres",category:"Movies & TV",date:off(3),body:"First look at the cast in costume."}];lsSet(v);return v}
+function lsSet(v){try{localStorage.setItem("dp-updates",JSON.stringify(v))}catch(e){}}
+function load(){return api("/updates").then(function(r){S.mode="server";return r}).catch(function(){S.mode="local";return lsGet()})}
+function refresh(first){return load().then(function(list){
+  if(S.known&&!first){list.forEach(function(x){if(!S.known[x.id]&&S.subs.indexOf(x.category)>-1)notify(x)})}
+  S.known={};list.forEach(function(x){S.known[x.id]=1});S.u=list;draw()})}
+function notify(x){S.notifs.unshift({t:"New in "+x.category+": "+x.title,when:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),r:false});
+  toast("New in "+x.category+": "+x.title);
+  try{if("Notification" in window&&Notification.permission==="granted")new Notification("DailyPulse",{body:x.title})}catch(e){}
+  drawN()}
+function toast(t){var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){e.hidden=true},4000)}
+
+/* ---------- home: feed + calendar ---------- */
+function drawChips(){$("chips").innerHTML=["All"].concat(CATS).map(function(c){return '<button class="chip" aria-pressed="'+(S.cat===c)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
+function drawFeed(){
+  var l=S.u.filter(function(x){return(S.cat==="All"||x.category===S.cat)&&(!S.sel||x.date===S.sel)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id});
+  $("hd").textContent=!S.sel?"All updates":S.sel===dk(new Date())?"Today":nice(S.sel);
+  $("hs").textContent=(S.sel?nice(S.sel)+" · ":"")+l.length+(l.length===1?" update":" updates");
+  $("feed").innerHTML=l.length?l.map(function(x){return '<article class="card" style="--c:'+COL[x.category]+'"><div class="meta"><span class="t">'+esc(x.category)+'</span><span>'+nice(x.date)+'</span></div><h3>'+esc(x.title)+'</h3>'+(x.body?'<p>'+esc(x.body)+'</p>':'')+'</article>'}).join(""):'<div class="empty">Nothing posted for this view. Pick another date or choose Show all days.</div>'}
+function drawCal(){
+  var m=S.month,y=m.getFullYear(),mo=m.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),cnt={},h="",t=dk(new Date());
+  S.u.forEach(function(x){cnt[x.date]=(cnt[x.date]||0)+1});
+  $("mt").textContent=m.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  ["S","M","T","W","T","F","S"].forEach(function(d){h+="<span>"+d+"</span>"});
+  for(var i=0;i<f;i++)h+="<span></span>";
+  for(var d=1;d<=n;d++){var k=y+"-"+pad(mo+1)+"-"+pad(d);h+='<button class="day'+(k===t?" td":"")+(k===S.sel?" sel":"")+'" data-d="'+k+'" aria-label="'+nice(k)+(cnt[k]?", "+cnt[k]+" updates":"")+'">'+d+(cnt[k]?"<i></i>":"")+"</button>"}
+  $("cg").innerHTML=h}
+function draw(){drawChips();drawFeed();drawCal();if(!$("admin").hidden)drawAdmin();drawN()}
+$("chips").onclick=function(e){var b=e.target.closest("[data-c]");if(b){S.cat=b.dataset.c;draw()}};
+$("cg").onclick=function(e){var b=e.target.closest("[data-d]");if(b){S.sel=S.sel===b.dataset.d?null:b.dataset.d;draw()}};
+$("all").onclick=function(){S.sel=null;draw()};
+$("pm").onclick=function(){S.month=new Date(S.month.getFullYear(),S.month.getMonth()-1,1);drawCal()};
+$("nm").onclick=function(){S.month=new Date(S.month.getFullYear(),S.month.getMonth()+1,1);drawCal()};
+
+/* ---------- notifications ---------- */
+function drawN(){
+  var un=S.notifs.filter(function(x){return!x.r}).length;$("badge").hidden=!un;$("badge").textContent=un;
+  $("subs").innerHTML=CATS.map(function(c){return '<button class="chip" aria-pressed="'+(S.subs.indexOf(c)>-1)+'" data-s="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+  $("nlist").innerHTML=S.notifs.length?S.notifs.map(function(x){return '<div class="n">'+esc(x.t)+'<small>'+x.when+'</small></div>'}).join(""):'<div class="n hint">No alerts yet.</div>'}
+$("bell").onclick=function(){var p=$("panel");p.hidden=!p.hidden;if(!p.hidden){S.notifs.forEach(function(x){x.r=true});drawN()}};
+$("subs").onclick=function(e){var b=e.target.closest("[data-s]");if(!b)return;var i=S.subs.indexOf(b.dataset.s);if(i>-1)S.subs.splice(i,1);else S.subs.push(b.dataset.s);drawN()};
+$("perm").onclick=function(){if(!("Notification" in window)){toast("This browser doesn’t support alerts");return}
+  Notification.requestPermission().then(function(r){toast(r==="granted"?"Browser alerts are on":"Browser alerts are blocked")})};
+
+/* ---------- admin ---------- */
+function drawAdmin(){
+  var el=$("admin");
+  if(!S.token){el.innerHTML='<h1>Admin</h1><p class="sub">Sign in to publish and manage updates.</p><form class="form" id="lf"><div class="w"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"></div><div class="w"><button class="p" type="submit">Sign in</button></div>'+(S.mode==="local"?'<div class="w hint">Demo mode: the password is admin123. Data stays in this browser.</div>':'')+'</form>';return}
+  var wk=off(-6),t=dk(new Date()),by={};CATS.forEach(function(c){by[c]=0});S.u.forEach(function(x){by[x.category]=(by[x.category]||0)+1});
+  var mx=Math.max.apply(null,CATS.map(function(c){return by[c]}).concat([1]));
+  el.innerHTML='<h1>Dashboard</h1><div class="stats"><div class="stat"><b>'+S.u.length+'</b><span>Total updates</span></div><div class="stat"><b>'+S.u.filter(function(x){return x.date===t}).length+'</b><span>Today</span></div><div class="stat"><b>'+S.u.filter(function(x){return x.date>=wk&&x.date<=t}).length+'</b><span>Last 7 days</span></div></div>'+
+  '<div class="bars">'+CATS.map(function(c){return '<div style="--c:'+COL[c]+'"><span style="width:110px">'+esc(c)+'</span><em style="width:'+(by[c]/mx*60)+'%;min-width:4px"></em><span>'+by[c]+'</span></div>'}).join("")+'</div>'+
+  '<form class="form" id="af"><div class="w"><label for="at">Title</label><input id="at" maxlength="100" required></div><div><label for="ac">Category</label><select id="ac">'+CATS.map(function(c){return "<option>"+esc(c)+"</option>"}).join("")+'</select></div><div><label for="ad">Date</label><input id="ad" type="date" required value="'+t+'"></div><div class="w"><label for="ab">Details</label><textarea id="ab" rows="3" maxlength="1000"></textarea></div><div class="w"><button class="p" type="submit">Publish update</button> <button type="button" id="lo">Sign out</button></div></form>'+
+  '<div>'+S.u.slice().sort(function(a,b){return a.date<b.date?1:-1}).map(function(x){return '<div class="row"><span>'+esc(x.title)+'<br><span class="hint">'+esc(x.category)+' · '+nice(x.date)+'</span></span><button data-del="'+x.id+'">Delete</button></div>'}).join("")+'</div>'}
+$("admin").addEventListener("submit",function(e){e.preventDefault();
+  if(e.target.id==="lf"){var pw=$("pw").value;
+    (S.mode==="server"?api("/login",{method:"POST",body:JSON.stringify({password:pw})}).then(function(r){S.token=r.token}):Promise.resolve().then(function(){if(pw!=="admin123")throw 0;S.token="local"}))
+    .then(drawAdmin).catch(function(){toast("Wrong password")});return}
+  if(e.target.id==="af"){var u={title:$("at").value.trim(),category:$("ac").value,date:$("ad").value,body:$("ab").value.trim()};
+    var p=S.mode==="server"?api("/updates",{method:"POST",body:JSON.stringify(u)}):Promise.resolve().then(function(){var l=lsGet();u.id=Date.now();l.push(u);lsSet(l)});
+    p.then(function(){toast("Published");return refresh()}).catch(function(){toast("Couldn’t publish. Sign in again.")})}});
+$("admin").addEventListener("click",function(e){
+  if(e.target.id==="lo"){S.token=null;drawAdmin();return}
+  var b=e.target.closest("[data-del]");if(!b)return;var id=+b.dataset.del;
+  var p=S.mode==="server"?api("/updates/"+id,{method:"DELETE"}):Promise.resolve().then(function(){lsSet(lsGet().filter(function(x){return x.id!==id}))});
+  p.then(function(){return refresh()}).catch(function(){toast("Couldn’t delete")})});
+
+/* ---------- nav ---------- */
+function view(a){$("home").hidden=a;$("admin").hidden=!a;$("nHome").className=a?"":"p";$("nAdmin").className=a?"p":"";if(a)drawAdmin()}
+$("nHome").onclick=function(){view(false)};$("nAdmin").onclick=function(){view(true)};
+refresh(true);setInterval(function(){refresh()},60000);
+})();
+</script>
+</body>
+</html>
